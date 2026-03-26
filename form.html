@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>AngularJS Form Validation</title>
+
+    <!-- AngularJS CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <script>
+        var app = angular.module("myApp", []);
+
+        app.controller("myController", function($scope) {
+            $scope.submitForm = function() {
+                if ($scope.myForm.$valid) {
+                    alert("Form Submitted Successfully!");
+                }
+            };
+        });
+    </script>
+
+    <style>
+        .error { color: rgb(255, 0, 170); }
+    </style>
+</head>
+
+<body ng-controller="myController">
+
+<h2>Student Registration Form</h2>
+
+<form name="myForm" ng-submit="submitForm()" novalidate>
+
+    Name:
+    <input type="text" name="name" ng-model="user.name" required>
+    <span class="error" ng-show="myForm.name.$touched && myForm.name.$invalid">
+        Name required
+    </span>
+    <br><br>
+
+    Email:
+    <input type="email" name="email" ng-model="user.email" required>
+    <span class="error" ng-show="myForm.email.$touched && myForm.email.$invalid">
+        Valid email required
+    </span>
+    <br><br>
+
+    Password:
+    <input type="password" name="password" ng-model="user.password" ng-minlength="6" required>
+    <span class="error" ng-show="myForm.password.$touched && myForm.password.$invalid">
+        Minimum 6 characters
+    </span>
+    <br><br>
+
+    Gender:
+    <input type="radio" ng-model="user.gender" value="Male"> Male
+    <input type="radio" ng-model="user.gender" value="Female"> Female
+    <br><br>
+
+    Course:
+    <select ng-model="user.course" required>
+        <option value="">Select Course</option>
+        <option>BCA</option>
+        <option>BSc</option>
+        <option>BTech</option>
+    </select>
+    <br><br>
+
+    <input type="checkbox" ng-model="user.terms" required>
+    Accept Terms
+    <br><br>
+
+    <button type="submit" ng-disabled="myForm.$invalid">Submit</button>
+
+</form>
+
+</body>
+</html>

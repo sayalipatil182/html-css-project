@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html ng-app="studentApp">
+<head>
+    <title>AngularJS MVC Example</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="StudentController">
+
+    <h2>Student Details</h2>
+
+    <p><strong>Name:</strong> {{ student.name }}</p>
+    <p><strong>Age:</strong> {{ student.age }}</p>
+    <p><strong>Course:</strong> {{ student.course }}</p>
+
+    <h3>Update Student Details</h3>
+    <form ng-submit="updateStudent()">
+        Name: <input type="text" ng-model="newStudent.name"><br><br>
+        Age: <input type="number" ng-model="newStudent.age"><br><br>
+        Course: <input type="text" ng-model="newStudent.course"><br><br>
+        <button type="submit">Update</button>
+    </form>
+
+    <script src="app.js"></script>
+</body>
+</html>
